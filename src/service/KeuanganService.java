@@ -88,20 +88,32 @@ public class KeuanganService {
 
     // filter simpel berdasarkan bulan & tahun dari string "yyyy-MM-dd"
     public List<Transaksi> filter(String bulan, String tahun) {
-        List<Transaksi> hasil = new ArrayList<>();
-        for (Transaksi t : daftar) {
-            boolean ok = true;
-            String tanggal = t.getTanggal();
-            if (tanggal == null || tanggal.length() < 7) continue;
+    List<Transaksi> hasil = new ArrayList<>();
 
-            if (tahun != null && !"Semua".equals(tahun)) {
-                ok = ok && tanggal.substring(0, 4).equals(tahun);
-            }
-            if (bulan != null && !"Semua".equals(bulan)) {
-                ok = ok && tanggal.substring(5, 7).equals(bulan);
-            }
-            if (ok) hasil.add(t);
+    for (Transaksi t : daftar) {
+        String tanggal = t.getTanggal();   // contoh: "14-11-2025"
+        if (tanggal == null || tanggal.length() < 10) continue;
+
+        boolean ok = true;
+
+        // format dd-MM-yyyy => dd(0-1) - MM(3-4) - yyyy(6-9)
+        String bulanTrx = tanggal.substring(3, 5);
+        String tahunTrx = tanggal.substring(6, 10);
+
+        if (tahun != null && !"Semua".equals(tahun)) {
+            ok = ok && tahunTrx.equals(tahun);
         }
-        return hasil;
+        if (bulan != null && !"Semua".equals(bulan)) {
+            ok = ok && bulanTrx.equals(bulan);   // cbBulan: "01".."12"
+        }
+
+        if (ok) {
+            hasil.add(t);
+        }
     }
+
+    return hasil;
+}
+
+
 }

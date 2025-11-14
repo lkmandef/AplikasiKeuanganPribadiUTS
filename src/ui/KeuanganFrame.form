@@ -13,6 +13,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="New Data"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="miNewDataActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="miLoadJson">
               <Properties>
@@ -26,6 +29,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Save JSON"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="miSaveJsonActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="miExit">
               <Properties>
@@ -46,6 +52,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Tampilkan Grafik Pengeluaran"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="miTampilGrafikActionPerformed"/>
+              </Events>
             </MenuItem>
           </SubComponents>
         </Menu>
@@ -103,6 +112,11 @@
 
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout"/>
       <SubComponents>
+        <Component class="javax.swing.JLabel" name="lblTitle">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Aplikasi Keuangan Pribadi"/>
+          </Properties>
+        </Component>
         <Component class="javax.swing.JLabel" name="lblSaldo">
           <Properties>
             <Property name="text" type="java.lang.String" value="Saldo: 0"/>
@@ -116,11 +130,6 @@
         <Component class="javax.swing.JLabel" name="lblTotalPemasukan">
           <Properties>
             <Property name="text" type="java.lang.String" value="Total Pemasukan: 0"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JLabel" name="lblTitle">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Aplikasi Keuangan Pribadi"/>
           </Properties>
         </Component>
       </SubComponents>
@@ -152,28 +161,29 @@
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblTanggal" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblJenis" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblKategori" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblMetode" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblDeskripsi" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblJumlah" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Group type="102" attributes="0">
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="lblTanggal" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblJenis" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblKategori" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblMetode" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblDeskripsi" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblJumlah" alignment="0" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="dateChooserTanggal" alignment="0" pref="738" max="32767" attributes="0"/>
+                                  <Component id="cbJenis" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="cbKategori" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="cbMetode" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="txtJumlah" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="scrollDeskripsi" alignment="0" max="32767" attributes="0"/>
+                              </Group>
+                          </Group>
+                          <Component id="pnlCrudButtons" alignment="0" pref="813" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="txtJumlah" min="-2" max="-2" attributes="0"/>
-                          <Component id="scrollDeskripsi" max="32767" attributes="0"/>
-                          <Component id="dateChooserTanggal" alignment="0" max="32767" attributes="0"/>
-                          <Component id="cbJenis" alignment="0" max="32767" attributes="0"/>
-                          <Component id="cbKategori" alignment="0" max="32767" attributes="0"/>
-                          <Component id="cbMetode" alignment="0" max="32767" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="32767" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <Component id="pnlCrudButtons" pref="813" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
@@ -225,6 +235,9 @@
               </Properties>
             </Component>
             <Component class="com.toedter.calendar.JDateChooser" name="dateChooserTanggal">
+              <Properties>
+                <Property name="dateFormatString" type="java.lang.String" value="dd-MM-yyyy"/>
+              </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="lblJenis">
               <Properties>
@@ -310,9 +323,6 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtJumlah">
-              <Properties>
-                <Property name="text" type="java.lang.String" value="jTextField1"/>
-              </Properties>
             </Component>
             <Container class="javax.swing.JPanel" name="pnlCrudButtons">
 
@@ -330,16 +340,25 @@
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Ubah"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnUbahActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="btnHapus">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Hapus"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnHapusActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="btnReset">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Reset"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnResetActionPerformed"/>
+                  </Events>
                 </Component>
               </SubComponents>
             </Container>
@@ -348,31 +367,37 @@
         <Container class="javax.swing.JPanel" name="pnlFilter">
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
-              <BorderConstraints direction="Center"/>
+              <BorderConstraints direction="South"/>
             </Constraint>
           </Constraints>
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout"/>
           <SubComponents>
-            <Component class="javax.swing.JButton" name="btnFilter">
+            <Component class="javax.swing.JLabel" name="lblCari">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Filter"/>
+                <Property name="text" type="java.lang.String" value="Pencarian"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txtCari">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="                        "/>
               </Properties>
             </Component>
             <Component class="javax.swing.JButton" name="btnCari">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Cari"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCariActionPerformed"/>
+              </Events>
             </Component>
-            <Component class="javax.swing.JTextField" name="txtCari">
+            <Component class="javax.swing.JLabel" name="lblTahun">
               <Properties>
-                <Property name="text" type="java.lang.String" value="jTextField1"/>
+                <Property name="text" type="java.lang.String" value="Tahun"/>
               </Properties>
-            </Component>
-            <Component class="javax.swing.JLabel" name="lblCari">
-              <Properties>
-                <Property name="text" type="java.lang.String" value="jLabel3"/>
-              </Properties>
+              <Events>
+                <EventHandler event="ancestorAdded" listener="javax.swing.event.AncestorListener" parameters="javax.swing.event.AncestorEvent" handler="lblTahunAncestorAdded"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JComboBox" name="cbTahun">
               <Properties>
@@ -389,9 +414,9 @@
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblTahun">
+            <Component class="javax.swing.JLabel" name="lblBulan">
               <Properties>
-                <Property name="text" type="java.lang.String" value="jLabel2"/>
+                <Property name="text" type="java.lang.String" value="Bulan"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JComboBox" name="cbBulan">
@@ -409,10 +434,13 @@
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblBulan">
+            <Component class="javax.swing.JButton" name="btnFilter">
               <Properties>
-                <Property name="text" type="java.lang.String" value="jLabel1"/>
+                <Property name="text" type="java.lang.String" value="Filter"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnFilterActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -465,16 +493,25 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Simpan JSON"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSaveJsonActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnLoadJson">
           <Properties>
             <Property name="text" type="java.lang.String" value="Muat JSON"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnLoadJsonActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnGrafik">
           <Properties>
             <Property name="text" type="java.lang.String" value="Tampilkan Grafik"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGrafikActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
