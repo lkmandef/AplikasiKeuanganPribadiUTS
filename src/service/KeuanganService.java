@@ -17,109 +17,91 @@ public class KeuanganService {
 
     private final List<Transaksi> daftar = new ArrayList<>();
 
-    public void tambahTransaksi(Transaksi t) {
-        if (t != null) {
-            daftar.add(t);
-        }
+    public void tambah(Transaksi t) {
+        if (t != null) daftar.add(t);
     }
 
-    public void ubahTransaksi(int index, Transaksi tBaru) {
+    public void ubah(int index, Transaksi tBaru) {
         if (index >= 0 && index < daftar.size() && tBaru != null) {
             daftar.set(index, tBaru);
         }
     }
 
-    public void hapusTransaksi(int index) {
+    public void hapus(int index) {
         if (index >= 0 && index < daftar.size()) {
             daftar.remove(index);
         }
     }
 
     public List<Transaksi> getSemua() {
-        // supaya tidak bisa diubah langsung dari luar
         return new ArrayList<>(daftar);
     }
 
     public void setData(List<Transaksi> dataBaru) {
         daftar.clear();
-        if (dataBaru != null) {
-            daftar.addAll(dataBaru);
-        }
+        if (dataBaru != null) daftar.addAll(dataBaru);
     }
 
-    public double hitungTotalPemasukan() {
-        double total = 0;
-        for (Transaksi t : daftar) {
-            if ("Pemasukan".equalsIgnoreCase(t.getJenis())) {
-                total += t.getJumlah();
+    public void clear() {
+        daftar.clear();
+    }
+
+    public double totalPemasukan() {
+        double t = 0;
+        for (Transaksi trx : daftar) {
+            if ("Pemasukan".equalsIgnoreCase(trx.getJenis())) {
+                t += trx.getJumlah();
             }
         }
-        return total;
+        return t;
     }
 
-    public double hitungTotalPengeluaran() {
-        double total = 0;
-        for (Transaksi t : daftar) {
-            if ("Pengeluaran".equalsIgnoreCase(t.getJenis())) {
-                total += t.getJumlah();
+    public double totalPengeluaran() {
+        double t = 0;
+        for (Transaksi trx : daftar) {
+            if ("Pengeluaran".equalsIgnoreCase(trx.getJenis())) {
+                t += trx.getJumlah();
             }
         }
-        return total;
+        return t;
     }
 
-    public double hitungSaldo() {
-        return hitungTotalPemasukan() - hitungTotalPengeluaran();
+    public double saldo() {
+        return totalPemasukan() - totalPengeluaran();
     }
 
     public List<Transaksi> cari(String keyword) {
-        List<Transaksi> hasil = new ArrayList<>();
-        if (keyword == null || keyword.isEmpty()) {
+        if (keyword == null || keyword.trim().isEmpty()) {
             return getSemua();
         }
         String k = keyword.toLowerCase();
+        List<Transaksi> hasil = new ArrayList<>();
         for (Transaksi t : daftar) {
             if (t.getDeskripsi().toLowerCase().contains(k)
                     || t.getKategori().toLowerCase().contains(k)
-                    || t.getMetodePembayaran().toLowerCase().contains(k)) {
+                    || t.getMetode().toLowerCase().contains(k)) {
                 hasil.add(t);
             }
         }
         return hasil;
     }
 
-    // Filter sederhana berdasarkan bulan, tahun, dan kategori/metode (opsional)
-    // Misal format tanggal: "2025-11-14" (YYYY-MM-DD)
-    public List<Transaksi> filter(String bulan, String tahun,
-                                  String kategori, String metode) {
+    // filter simpel berdasarkan bulan & tahun dari string "yyyy-MM-dd"
+    public List<Transaksi> filter(String bulan, String tahun) {
         List<Transaksi> hasil = new ArrayList<>();
         for (Transaksi t : daftar) {
-            boolean cocok = true;
+            boolean ok = true;
+            String tanggal = t.getTanggal();
+            if (tanggal == null || tanggal.length() < 7) continue;
 
-            if (tahun != null && !tahun.isEmpty()) {
-                cocok = cocok && t.getTanggal().startsWith(tahun);
+            if (tahun != null && !"Semua".equals(tahun)) {
+                ok = ok && tanggal.substring(0, 4).equals(tahun);
             }
-
-            if (bulan != null && !bulan.isEmpty()) {
-                // asumsi bulan 2 digit, contoh "2025-11"
-                String prefixBulan = tahun + "-" + bulan;
-                if (tahun != null && !tahun.isEmpty()) {
-                    cocok = cocok && t.getTanggal().startsWith(prefixBulan);
-                }
+            if (bulan != null && !"Semua".equals(bulan)) {
+                ok = ok && tanggal.substring(5, 7).equals(bulan);
             }
-
-            if (kategori != null && !kategori.equalsIgnoreCase("Semua")) {
-                cocok = cocok && kategori.equalsIgnoreCase(t.getKategori());
-            }
-
-            if (metode != null && !metode.equalsIgnoreCase("Semua")) {
-                cocok = cocok && metode.equalsIgnoreCase(t.getMetodePembayaran());
-            }
-
-            if (cocok) {
-                hasil.add(t);
-            }
+            if (ok) hasil.add(t);
         }
         return hasil;
     }
 }
-
