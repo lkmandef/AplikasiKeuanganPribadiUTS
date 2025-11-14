@@ -11,14 +11,7 @@ package storage;
  */
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.Reader;
-import java.io.Writer;
+import java.io.*;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,25 +23,17 @@ public class KeuanganStorage {
 
     public void simpanKeJson(File file, List<Transaksi> data) throws IOException {
         if (file == null || data == null) return;
-
         try (Writer w = new BufferedWriter(new FileWriter(file))) {
             gson.toJson(data, w);
         }
     }
 
     public List<Transaksi> muatDariJson(File file) throws IOException {
-        if (file == null || !file.exists()) {
-            return new ArrayList<>();
-        }
-
+        if (file == null || !file.exists()) return new ArrayList<>();
         try (Reader r = new BufferedReader(new FileReader(file))) {
-            Type listType = new TypeToken<List<Transaksi>>() {}.getType();
+            Type listType = new TypeToken<List<Transaksi>>(){}.getType();
             List<Transaksi> data = gson.fromJson(r, listType);
-            if (data == null) {
-                data = new ArrayList<>();
-            }
-            return data;
+            return (data != null) ? data : new ArrayList<>();
         }
     }
 }
-
