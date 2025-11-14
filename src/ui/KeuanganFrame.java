@@ -16,6 +16,7 @@ public class KeuanganFrame extends javax.swing.JFrame {
      */
     public KeuanganFrame() {
         initComponents();
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
     }
 
     /**
@@ -27,10 +28,295 @@ public class KeuanganFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlHeader = new javax.swing.JPanel();
+        lblSaldo = new javax.swing.JLabel();
+        lblTotalPengeluaran = new javax.swing.JLabel();
+        lblTotalPemasukan = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
+        pnlCenter = new javax.swing.JPanel();
+        pnlInput = new javax.swing.JPanel();
+        lblTanggal = new javax.swing.JLabel();
+        dateChooserTanggal = new com.toedter.calendar.JDateChooser();
+        lblJenis = new javax.swing.JLabel();
+        cbJenis = new javax.swing.JComboBox<>();
+        lblKategori = new javax.swing.JLabel();
+        cbKategori = new javax.swing.JComboBox<>();
+        lblMetode = new javax.swing.JLabel();
+        cbMetode = new javax.swing.JComboBox<>();
+        lblDeskripsi = new javax.swing.JLabel();
+        scrollDeskripsi = new javax.swing.JScrollPane();
+        txtDeskripsi = new javax.swing.JTextArea();
+        lblJumlah = new javax.swing.JLabel();
+        txtJumlah = new javax.swing.JTextField();
+        pnlCrudButtons = new javax.swing.JPanel();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnReset = new javax.swing.JButton();
+        pnlFilter = new javax.swing.JPanel();
+        btnFilter = new javax.swing.JButton();
+        btnCari = new javax.swing.JButton();
+        txtCari = new javax.swing.JTextField();
+        lblCari = new javax.swing.JLabel();
+        cbTahun = new javax.swing.JComboBox<>();
+        lblTahun = new javax.swing.JLabel();
+        cbBulan = new javax.swing.JComboBox<>();
+        lblBulan = new javax.swing.JLabel();
+        pnlTable = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblTransaksi = new javax.swing.JTable();
+        pnlFooter = new javax.swing.JPanel();
+        btnSaveJson = new javax.swing.JButton();
+        btnLoadJson = new javax.swing.JButton();
+        btnGrafik = new javax.swing.JButton();
+        menuBar = new javax.swing.JMenuBar();
+        menuFile = new javax.swing.JMenu();
+        miNewData = new javax.swing.JMenuItem();
+        miLoadJson = new javax.swing.JMenuItem();
+        miSaveJson = new javax.swing.JMenuItem();
+        miExit = new javax.swing.JMenuItem();
+        menuLaporan = new javax.swing.JMenu();
+        miTampilGrafik = new javax.swing.JMenuItem();
+        menuHelp = new javax.swing.JMenu();
+        miAbout = new javax.swing.JMenuItem();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        pnlHeader.setBorder(javax.swing.BorderFactory.createTitledBorder("Ringkasan Keuangan"));
+
+        lblSaldo.setText("Saldo: 0");
+        pnlHeader.add(lblSaldo);
+
+        lblTotalPengeluaran.setText("Total Pengeluaran: 0");
+        pnlHeader.add(lblTotalPengeluaran);
+
+        lblTotalPemasukan.setText("Total Pemasukan: 0");
+        pnlHeader.add(lblTotalPemasukan);
+
+        lblTitle.setText("Aplikasi Keuangan Pribadi");
+        pnlHeader.add(lblTitle);
+
+        getContentPane().add(pnlHeader, java.awt.BorderLayout.NORTH);
+
+        pnlCenter.setLayout(new java.awt.BorderLayout());
+
+        pnlInput.setBorder(javax.swing.BorderFactory.createTitledBorder("Form Transaksi"));
+
+        lblTanggal.setText("Tanggal");
+
+        lblJenis.setText("Jenis");
+
+        cbJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pemasukan", "Pengeluaran" }));
+
+        lblKategori.setText("Kategori");
+
+        cbKategori.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        lblMetode.setText("Metode");
+
+        cbMetode.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        lblDeskripsi.setText("Deskripsi");
+
+        txtDeskripsi.setColumns(20);
+        txtDeskripsi.setRows(5);
+        scrollDeskripsi.setViewportView(txtDeskripsi);
+
+        lblJumlah.setText("Jumlah");
+
+        txtJumlah.setText("jTextField1");
+
+        btnTambah.setText("Tambah");
+        btnTambah.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTambahActionPerformed(evt);
+            }
+        });
+        pnlCrudButtons.add(btnTambah);
+
+        btnUbah.setText("Ubah");
+        pnlCrudButtons.add(btnUbah);
+
+        btnHapus.setText("Hapus");
+        pnlCrudButtons.add(btnHapus);
+
+        btnReset.setText("Reset");
+        pnlCrudButtons.add(btnReset);
+
+        javax.swing.GroupLayout pnlInputLayout = new javax.swing.GroupLayout(pnlInput);
+        pnlInput.setLayout(pnlInputLayout);
+        pnlInputLayout.setHorizontalGroup(
+            pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlInputLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTanggal)
+                    .addComponent(lblJenis)
+                    .addComponent(lblKategori)
+                    .addComponent(lblMetode)
+                    .addComponent(lblDeskripsi)
+                    .addComponent(lblJumlah))
+                .addGap(23, 23, 23)
+                .addGroup(pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(scrollDeskripsi)
+                    .addComponent(dateChooserTanggal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cbJenis, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cbKategori, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cbMetode, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(pnlInputLayout.createSequentialGroup()
+                .addComponent(pnlCrudButtons, javax.swing.GroupLayout.DEFAULT_SIZE, 813, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        pnlInputLayout.setVerticalGroup(
+            pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlInputLayout.createSequentialGroup()
+                .addGap(5, 5, 5)
+                .addGroup(pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lblTanggal)
+                    .addComponent(dateChooserTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(cbJenis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblJenis))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(cbKategori, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblKategori))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(cbMetode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblMetode))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lblDeskripsi)
+                    .addComponent(scrollDeskripsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlInputLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblJumlah)
+                    .addComponent(txtJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pnlCrudButtons, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        pnlCenter.add(pnlInput, java.awt.BorderLayout.NORTH);
+
+        btnFilter.setText("Filter");
+        pnlFilter.add(btnFilter);
+
+        btnCari.setText("Cari");
+        pnlFilter.add(btnCari);
+
+        txtCari.setText("jTextField1");
+        pnlFilter.add(txtCari);
+
+        lblCari.setText("jLabel3");
+        pnlFilter.add(lblCari);
+
+        cbTahun.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        pnlFilter.add(cbTahun);
+
+        lblTahun.setText("jLabel2");
+        pnlFilter.add(lblTahun);
+
+        cbBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        pnlFilter.add(cbBulan);
+
+        lblBulan.setText("jLabel1");
+        pnlFilter.add(lblBulan);
+
+        pnlCenter.add(pnlFilter, java.awt.BorderLayout.CENTER);
+
+        pnlTable.setLayout(new java.awt.BorderLayout());
+
+        tblTransaksi.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(tblTransaksi);
+
+        pnlTable.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        pnlCenter.add(pnlTable, java.awt.BorderLayout.CENTER);
+
+        getContentPane().add(pnlCenter, java.awt.BorderLayout.CENTER);
+
+        btnSaveJson.setText("Simpan JSON");
+        pnlFooter.add(btnSaveJson);
+
+        btnLoadJson.setText("Muat JSON");
+        pnlFooter.add(btnLoadJson);
+
+        btnGrafik.setText("Tampilkan Grafik");
+        pnlFooter.add(btnGrafik);
+
+        getContentPane().add(pnlFooter, java.awt.BorderLayout.SOUTH);
+
+        menuFile.setText("File");
+
+        miNewData.setText("New Data");
+        menuFile.add(miNewData);
+
+        miLoadJson.setText("Load JSON");
+        miLoadJson.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                miLoadJsonActionPerformed(evt);
+            }
+        });
+        menuFile.add(miLoadJson);
+
+        miSaveJson.setText("Save JSON");
+        menuFile.add(miSaveJson);
+
+        miExit.setText("Exit");
+        miExit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                miExitActionPerformed(evt);
+            }
+        });
+        menuFile.add(miExit);
+
+        menuBar.add(menuFile);
+
+        menuLaporan.setText("Laporan");
+
+        miTampilGrafik.setText("Tampilkan Grafik Pengeluaran");
+        menuLaporan.add(miTampilGrafik);
+
+        menuBar.add(menuLaporan);
+
+        menuHelp.setText("Help");
+
+        miAbout.setText("About");
+        menuHelp.add(miAbout);
+
+        menuBar.add(menuHelp);
+
+        setJMenuBar(menuBar);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnTambahActionPerformed
+
+    private void miLoadJsonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miLoadJsonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_miLoadJsonActionPerformed
+
+    private void miExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miExitActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_miExitActionPerformed
 
     /**
      * @param args the command line arguments
@@ -68,5 +354,56 @@ public class KeuanganFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCari;
+    private javax.swing.JButton btnFilter;
+    private javax.swing.JButton btnGrafik;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnLoadJson;
+    private javax.swing.JButton btnReset;
+    private javax.swing.JButton btnSaveJson;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JComboBox<String> cbBulan;
+    private javax.swing.JComboBox<String> cbJenis;
+    private javax.swing.JComboBox<String> cbKategori;
+    private javax.swing.JComboBox<String> cbMetode;
+    private javax.swing.JComboBox<String> cbTahun;
+    private com.toedter.calendar.JDateChooser dateChooserTanggal;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblBulan;
+    private javax.swing.JLabel lblCari;
+    private javax.swing.JLabel lblDeskripsi;
+    private javax.swing.JLabel lblJenis;
+    private javax.swing.JLabel lblJumlah;
+    private javax.swing.JLabel lblKategori;
+    private javax.swing.JLabel lblMetode;
+    private javax.swing.JLabel lblSaldo;
+    private javax.swing.JLabel lblTahun;
+    private javax.swing.JLabel lblTanggal;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblTotalPemasukan;
+    private javax.swing.JLabel lblTotalPengeluaran;
+    private javax.swing.JMenuBar menuBar;
+    private javax.swing.JMenu menuFile;
+    private javax.swing.JMenu menuHelp;
+    private javax.swing.JMenu menuLaporan;
+    private javax.swing.JMenuItem miAbout;
+    private javax.swing.JMenuItem miExit;
+    private javax.swing.JMenuItem miLoadJson;
+    private javax.swing.JMenuItem miNewData;
+    private javax.swing.JMenuItem miSaveJson;
+    private javax.swing.JMenuItem miTampilGrafik;
+    private javax.swing.JPanel pnlCenter;
+    private javax.swing.JPanel pnlCrudButtons;
+    private javax.swing.JPanel pnlFilter;
+    private javax.swing.JPanel pnlFooter;
+    private javax.swing.JPanel pnlHeader;
+    private javax.swing.JPanel pnlInput;
+    private javax.swing.JPanel pnlTable;
+    private javax.swing.JScrollPane scrollDeskripsi;
+    private javax.swing.JTable tblTransaksi;
+    private javax.swing.JTextField txtCari;
+    private javax.swing.JTextArea txtDeskripsi;
+    private javax.swing.JTextField txtJumlah;
     // End of variables declaration//GEN-END:variables
 }
