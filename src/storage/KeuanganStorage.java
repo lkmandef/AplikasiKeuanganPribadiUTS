@@ -21,13 +21,14 @@ public class KeuanganStorage {
 
     private final Gson gson = new Gson();
 
+    //Menyimpan daftar transaksi ke dalam file JSON.
     public void simpanKeJson(File file, List<Transaksi> data) throws IOException {
         if (file == null || data == null) return;
         try (Writer w = new BufferedWriter(new FileWriter(file))) {
             gson.toJson(data, w);
         }
     }
-
+    //Membaca data transaksi dari file JSON.
     public List<Transaksi> muatDariJson(File file) throws IOException {
         if (file == null || !file.exists()) return new ArrayList<>();
         try (Reader r = new BufferedReader(new FileReader(file))) {

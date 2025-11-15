@@ -14,25 +14,30 @@ import java.util.List;
 import model.Transaksi;
 
 public class KeuanganService {
-
+    
+    /** List internal yang menyimpan semua transaksi di memori. */
     private final List<Transaksi> daftar = new ArrayList<>();
 
+    //Menambahkan transaksi baru ke dalam list.
     public void tambah(Transaksi t) {
         if (t != null) daftar.add(t);
     }
 
+    //Mengubah transaksi pada posisi tertentu di list.
     public void ubah(int index, Transaksi tBaru) {
         if (index >= 0 && index < daftar.size() && tBaru != null) {
             daftar.set(index, tBaru);
         }
     }
-
+    
+    //Menghapus transaksi pada posisi tertentu di list.
     public void hapus(int index) {
         if (index >= 0 && index < daftar.size()) {
             daftar.remove(index);
         }
     }
 
+    //Mengambil semua transaksi yang tersimpan.
     public List<Transaksi> getSemua() {
         return new ArrayList<>(daftar);
     }
@@ -42,6 +47,10 @@ public class KeuanganService {
         if (dataBaru != null) daftar.addAll(dataBaru);
     }
 
+     /**
+     * Menghapus semua data transaksi di memori.
+     * Dipakai saat pengguna memilih menu "New Data".
+     */
     public void clear() {
         daftar.clear();
     }
@@ -66,10 +75,12 @@ public class KeuanganService {
         return t;
     }
 
+    //Menghitung saldo akhir.
     public double saldo() {
         return totalPemasukan() - totalPengeluaran();
     }
 
+    //Mencari transaksi berdasarkan kata kunci.
     public List<Transaksi> cari(String keyword) {
         if (keyword == null || keyword.trim().isEmpty()) {
             return getSemua();

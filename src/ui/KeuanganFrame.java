@@ -49,6 +49,10 @@ public class KeuanganFrame extends javax.swing.JFrame {
         setupTableSelectionListener(); 
         setupHeaderUI();
         
+        menuHelp.setText("Help");
+        menuHelp.add(miAbout);
+        menuBar.add(menuHelp);
+
         
         txtJumlah.addActionListener(new java.awt.event.ActionListener() {
         @Override
@@ -57,7 +61,7 @@ public class KeuanganFrame extends javax.swing.JFrame {
         }
     });
 
-    // (opsional) sekalian perbesar kolom pencarian
+    //perbesar kolom pencarian
     txtCari.setColumns(20);
     txtCari.setText("");
     }
@@ -159,8 +163,13 @@ public class KeuanganFrame extends javax.swing.JFrame {
     double totalKeluar = service.totalPengeluaran();
     double saldo = service.saldo();
 
-        if (!ringkasanStyled) {
-        // font untuk saldo / total
+    // === TAMPILKAN ANGKA KE LABEL ===
+    lblSaldo.setText("Saldo: " + rupiahFormat.format(saldo));
+    lblTotalPemasukan.setText("Total Pemasukan: " + rupiahFormat.format(totalMasuk));
+    lblTotalPengeluaran.setText("Total Pengeluaran: " + rupiahFormat.format(totalKeluar));
+
+    // === STYLING FONT (dijalankan sekali saja) ===
+    if (!ringkasanStyled) {
         Font base = lblSaldo.getFont();
         Font boldBigger = base.deriveFont(Font.BOLD, base.getSize() + 2f);
 
@@ -168,12 +177,14 @@ public class KeuanganFrame extends javax.swing.JFrame {
         lblTotalPengeluaran.setFont(boldBigger);
         lblTotalPemasukan.setFont(boldBigger);
 
+        // kalau mau, judul juga dibesarin di sini (opsional)
         Font titleFont = lblTitle.getFont();
         lblTitle.setFont(titleFont.deriveFont(Font.BOLD, titleFont.getSize() + 3f));
 
-        ringkasanStyled = true; // supaya tidak di-set berulang-ulang
+        ringkasanStyled = true;
     }
 }
+
     
     
     private String getTanggalFromChooser() {
@@ -185,15 +196,26 @@ public class KeuanganFrame extends javax.swing.JFrame {
     }
 
     private void resetForm() {
-        dateChooserTanggal.setDate(null);
-        cbJenis.setSelectedIndex(0);
-        cbKategori.setSelectedIndex(0);
-        cbMetode.setSelectedIndex(0);
-        txtDeskripsi.setText("");
-        txtJumlah.setText("");
-        tblTransaksi.clearSelection();
-        txtCari.setColumns(20);
-    }
+    // 1. Bersihkan pilihan di tabel dulu
+    tblTransaksi.clearSelection();
+
+    // 2. Kosongkan form transaksi
+    dateChooserTanggal.setDate(null);
+    cbJenis.setSelectedIndex(0);
+    cbKategori.setSelectedIndex(0);
+    cbMetode.setSelectedIndex(0);
+    txtDeskripsi.setText("");
+    txtJumlah.setText("");
+
+    // 3. Reset bagian filter & pencarian
+    txtCari.setText("");
+    cbBulan.setSelectedItem("Semua");
+    cbTahun.setSelectedItem("Semua");
+
+    // 4. Tampilkan lagi semua transaksi di tabel
+    tampilkanSemuaTransaksi();
+}
+
     
     // ================== CRUD ===================
 
@@ -833,6 +855,11 @@ private void tampilkanGrafikPengeluaran() {
         menuHelp.setText("Help");
 
         miAbout.setText("About");
+        miAbout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                miAboutActionPerformed(evt);
+            }
+        });
         menuHelp.add(miAbout);
 
         menuBar.add(menuHelp);
@@ -903,6 +930,23 @@ private void tampilkanGrafikPengeluaran() {
     private void miTampilGrafikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miTampilGrafikActionPerformed
     tampilkanGrafikPengeluaran();        // TODO add your handling code here:
     }//GEN-LAST:event_miTampilGrafikActionPerformed
+
+    private void miAboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miAboutActionPerformed
+    JOptionPane.showMessageDialog(
+        this,
+        "Aplikasi Keuangan Pribadi\n"
+      + "Versi : 1.0\n"
+      + "Pengembang : Lukmanul Hakim (2310010398)\n"
+      + "Kelas : TI-5C Reg BJM - UNISKA\n\n"
+      + "Fitur utama:\n"
+      + "- Input pemasukan & pengeluaran\n"
+      + "- Filter berdasarkan bulan & tahun\n"
+      + "- Simpan & muat data JSON\n"
+      + "- Grafik pengeluaran per kategori",
+        "Tentang Aplikasi",
+        JOptionPane.INFORMATION_MESSAGE
+    );        // TODO add your handling code here:
+    }//GEN-LAST:event_miAboutActionPerformed
 
     /**
      * @param args the command line arguments
